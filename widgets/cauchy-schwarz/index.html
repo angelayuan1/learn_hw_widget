@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HW Widgets • Cauchy–Schwarz Inequality</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles/admin.css" />
+    <style>
+      .cs-widget .value { font-weight: 700; }
+      .cs-legend { display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; }
+      .cs-legend .chip { display: inline-flex; align-items: center; gap: .4rem; }
+      .cs-legend .dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
+      .dot--u { background: var(--hw-black); }
+      .dot--v { background: var(--hw-red); }
+      .dot--proj { background: var(--hw-gold); }
+      .stat { display: grid; grid-template-columns: 1fr auto; gap: .5rem; align-items: center; }
+      .bar { height: 10px; background: var(--hw-gray-200); border-radius: 999px; overflow: hidden; }
+      .bar > span { display: block; height: 100%; background: var(--hw-red); width: 0%; transition: width .2s ease; }
+      .bar--rhs > span { background: var(--hw-black); }
+      canvas { width: 100%; aspect-ratio: 4 / 3; background: #fff; border: 1px solid var(--hw-border); border-radius: var(--hw-radius-sm); }
+      .inline { display: flex; align-items: center; gap: .5rem; }
+    </style>
+  </head>
+  <body>
+    <div class="page widgets-page cs-widget">
+      <div class="container">
+        <h1 class="h2">Cauchy–Schwarz Inequality</h1>
+        <p class="muted">For vectors u, v in ℝ²: <span class="value">|⟨u, v⟩| ≤ ∥u∥ · ∥v∥</span></p>
+
+        <div class="grid grid-2@md">
+          <div class="panel">
+            <div class="field">
+              <label>u magnitude</label>
+              <input id="uMag" class="range" type="range" min="0" max="5" step="0.1" value="3" />
+              <div class="helper-text inline">
+                <span>0</span>
+                <span class="muted" style="margin-left:auto;">current</span>
+                <span id="uMagVal" class="value">3.0</span>
+              </div>
+            </div>
+            <div class="field">
+              <label>u angle (degrees)</label>
+              <input id="uAng" class="range" type="range" min="-180" max="180" step="1" value="-20" />
+              <div class="helper-text inline">
+                <span>-180°</span>
+                <span class="muted" style="margin-left:auto;">current</span>
+                <span id="uAngVal" class="value">-20°</span>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="field">
+              <label>v magnitude</label>
+              <input id="vMag" class="range" type="range" min="0" max="5" step="0.1" value="2.2" />
+              <div class="helper-text inline">
+                <span>0</span>
+                <span class="muted" style="margin-left:auto;">current</span>
+                <span id="vMagVal" class="value">2.2</span>
+              </div>
+            </div>
+            <div class="field">
+              <label>v angle (degrees)</label>
+              <input id="vAng" class="range" type="range" min="-180" max="180" step="1" value="55" />
+              <div class="helper-text inline">
+                <span>-180°</span>
+                <span class="muted" style="margin-left:auto;">current</span>
+                <span id="vAngVal" class="value">55°</span>
+              </div>
+            </div>
+
+            <div class="inline-controls" style="margin-top:.5rem;">
+              <label class="checkbox"><input id="lockEq" type="checkbox" /> <span>Lock to equality (colinear)</span></label>
+              <label class="checkbox"><input id="showProj" type="checkbox" checked /> <span>Show projection of v onto u</span></label>
+            </div>
+
+            <div class="inline-controls" style="margin-top:.75rem; gap:.5rem;">
+              <button id="randomize" class="btn btn--sm">Randomize</button>
+              <button id="reset" class="btn btn--ghost btn--sm">Reset</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <canvas id="csCanvas" width="640" height="480" aria-label="Cauchy–Schwarz visualization"></canvas>
+            <div class="cs-legend" style="margin-top:.6rem;">
+              <span class="chip"><span class="dot dot--u"></span>u</span>
+              <span class="chip"><span class="dot dot--v"></span>v</span>
+              <span class="chip"><span class="dot dot--proj"></span>projection of v onto u</span>
+            </div>
+
+            <div class="panel" style="margin-top:.75rem;">
+              <div class="stat">
+                <div>Left side |⟨u, v⟩|</div>
+                <div class="value" id="lhsVal">0.00</div>
+                <div class="bar"><span id="lhsBar"></span></div>
+              </div>
+              <div class="stat" style="margin-top:.5rem;">
+                <div>Right side ∥u∥ · ∥v∥</div>
+                <div class="value" id="rhsVal">0.00</div>
+                <div class="bar bar--rhs"><span id="rhsBar"></span></div>
+              </div>
+              <p id="eqNote" class="helper-text" style="margin-top:.5rem;">Strict inequality (vectors are not colinear).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./widget.js"></script>
+  </body>
+  </html>
+
+
